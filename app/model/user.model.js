@@ -28,6 +28,20 @@ class User extends Model {
       },
     };
   }
+
+  static get relationMappings() {
+    const Order = require("./orders.model");
+    return {
+      orders: {
+        relation: Model.HasManyRelation,
+        modelClass: Order,
+        join: {
+          from: "users.id",
+          to: "orders.user_id",
+        },
+      },
+    };
+  }
 }
 
 module.exports = User;

@@ -1,0 +1,85 @@
+<!-- Modal Tambah Product -->
+<div id="productModal"
+  class="hidden absolute inset-0 bg-black/50 flex items-start justify-center z-50 overflow-y-auto p-6">
+  <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative transform transition-all">
+    <!-- Close Button -->
+    <button id="closeProductModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+
+    <h2 class="text-xl font-semibold text-blue-600 mb-4">Tambah Product Baru</h2>
+
+    <form id="productForm" action="/product" method="POST" enctype="multipart/form-data" class="flex flex-col gap-4">
+
+      <!-- Input File -->
+      <div class="flex flex-col">
+        <label class="text-gray-700 font-medium mb-1" for="image">Upload Gambar Product</label>
+        <div class="relative">
+          <input type="file" name="image" id="image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+          <div id="fileDropArea"
+            class="border-2 border-dashed border-gray-300 rounded-lg px-3 py-8 flex flex-col items-center justify-center text-center text-gray-500 hover:border-blue-500 hover:text-blue-500 transition">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2"></i>
+            <p id="fileText" class="text-sm">Drag & drop file di sini atau klik untuk upload</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nama Product -->
+      <div class="flex flex-col">
+        <label for="product_name" class="text-gray-700 font-medium mb-1">Nama Product</label>
+        <input type="text" name="product_name" id="product_name" placeholder="Masukkan nama product"
+          class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <!-- Harga -->
+      <div class="flex flex-col">
+        <label for="price" class="text-gray-700 font-medium mb-1">Harga</label>
+        <input type="number" name="price" id="price" placeholder="Masukkan harga"
+          class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <!-- Stok -->
+      <div class="flex flex-col">
+        <label for="stock" class="text-gray-700 font-medium mb-1">Stok</label>
+        <input type="number" name="stock" id="stock" placeholder="Masukkan jumlah stok"
+          class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <!-- Pilih Kategori -->
+      <div class="flex flex-col">
+        <label for="category_id" class="text-gray-700 font-medium mb-1">Pilih Kategori</label>
+        <select name="category_id" id="category_id"
+          class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="" disabled selected>Pilih kategori</option>
+          {{#each categories}}
+          <option class="text-gray-600" value="{{this.id}}">{{this.category_name}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <!-- Tombol aksi -->
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" id="cancelProductBtn"
+          class="px-4 py-2 rounded-lg text-blue-600 w-1/2 border border-blue-600 hover:bg-gray-300 transition btn-outline ">
+          Batal
+        </button>
+        <button type="submit"
+          class="px-4 py-2 w-1/2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i> Tambah
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  const fileInput = document.getElementById('image');
+  const fileText = document.getElementById('fileText');
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+      fileText.textContent = fileInput.files[0].name;
+    } else {
+      fileText.textContent = 'Drag & drop file di sini atau klik untuk upload';
+    }
+  });
+</script>

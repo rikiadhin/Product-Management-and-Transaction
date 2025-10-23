@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 const verifyToken = (req, res, next) => {
-  let token = req.headers.authorization;
+  let token = req.cookies.user_token;
 
   if (!token) {
     return res.status(401).send({

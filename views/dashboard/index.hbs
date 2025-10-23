@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - MASPOS</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Font Style -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Toast Script and Custom Script -->
+  <script src="/js/toast.js"></script>
+  <script src="/js/modal.js"></script>
+  <script src="/js/delete.js"></script>
+  <script src="/js/filtering.js"></script>
+  <script src="/js/cart-count.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  {{!-- Alerts --}}
+  {{> alerts}}
+
+  {{!-- Modal Category --}}
+  {{> addCategory}}
+
+  {{!-- Modal Product --}}
+  {{> addProduct}}
+
+  {{!-- Modal Delete --}}
+  {{> deleteProduct }}
+
+  {{!-- Header --}}
+  {{> header }}
+
+  {{!-- Spacer --}}
+  {{> spacer }}
+
+  <!-- MAIN CONTENT -->
+  <main class="p-4 flex-1 overflow-y-auto">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+
+      {{#each products}}
+      <!-- Contoh Card Produk -->
+      <div class="bg-white p-4 rounded-2xl shadow hover:shadow-lg transition flex flex-col justify-between">
+        <!-- Gambar Produk -->
+        <img src="/storage/uploads/{{this.image}}" alt="{{ this.product_name }}"
+          class="w-full h-44 object-cover rounded-lg mb-4" />
+        {{!-- <img src="/images/products/product1.png" alt="{{ this.product_name }}" --}} {{!--
+          class="w-full h-44 object-cover rounded-lg mb-4" /> --}}
+
+        <!-- Informasi Produk -->
+        <div class="flex flex-col flex-1">
+          <h3 class="font-semibold text-gray-800 text-base leading-tight mb-1">
+            {{ this.product_name }}
+          </h3>
+
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-green-600 font-bold text-lg">Rp. {{ this.price }}</p>
+            <p class="text-xs text-gray-500">Stok: <span class="font-medium text-gray-700"> {{ this.stock }}</span></p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="flex w-full gap-2 mt-2">
+          <button data-product-id="{{ this.id }}"
+            class="increase-qty flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+            <i class="fa-solid fa-plus mr-1"></i> Keranjang
+          </button>
+          <button
+            class="delete-btn bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-lg text-red-600 border border-red-600 hover:text-red-700 transition">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </main>
+
+</body>
+
+</html>

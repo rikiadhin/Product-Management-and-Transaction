@@ -1,0 +1,23 @@
+/* ===== Google Font Import ===== */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* ===== Global Style ===== */
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #f3f4f6; /* bg-gray-100 equivalent */
+  color: #1f2937; /* text-gray-800 equivalent */
+}
+
+/* Optional – style tambahan */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600;
+}
+
+button {
+  font-weight: 500;
+  cursor: pointer;
+}

@@ -4,7 +4,7 @@ const router = express.Router();
 
 const UserController = require("../app/controller/user.controller");
 const UserValidator = require("../app/validator/user.validator");
-const AuthMiddleware = require("../middleware/auth.middleware");
+const AuthMiddleware = require("../app/middleware/auth.middleware");
 
 /**
  * @openapi

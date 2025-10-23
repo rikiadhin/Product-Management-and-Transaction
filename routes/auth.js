@@ -5,6 +5,8 @@ const router = express.Router();
 const AuthController = require("../app/controller/auth.controller");
 const AuthValidator = require("../app/validator/auth.validator");
 
+router.get("/login", AuthController.viewLogin);
+
 /**
  * @openapi
  * /login:
@@ -24,10 +26,10 @@ const AuthValidator = require("../app/validator/auth.validator");
  *            properties:
  *              email:
  *               type: string
- *               example: admin@mail.com
+ *               example: owner@gmail.com
  *              password:
  *               type: string
- *               example: password
+ *               example: owner
  *     responses:
  *      200:
  *        description: Success
@@ -41,6 +43,8 @@ const AuthValidator = require("../app/validator/auth.validator");
  *        description: Server Error
  */
 router.post("/login", AuthValidator.login, AuthController.login);
+
+router.get("/register", AuthController.viewRegister);
 
 /**
  * @openapi

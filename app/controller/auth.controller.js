@@ -3,6 +3,12 @@ const jsonwebtoken = require("jsonwebtoken");
 
 const User = require("../model/user.model");
 
+const viewLogin = (req, res) => {
+  const success = req.flash("success");
+  const error = req.flash("error");
+  res.render("auth/login", { success, error });
+};
+
 const login = async (req, res) => {
   try {
     const user = await User.query()
@@ -10,9 +16,7 @@ const login = async (req, res) => {
         "users.id",
         "users.name",
         "users.email",
-        "users.password",
-        "users.created_at",
-        "users.updated_at",
+        "users.password"
       ])
       .where("email", req.body.email)
       .first();
@@ -22,10 +26,7 @@ const login = async (req, res) => {
         .select([
           "users.id",
           "users.name",
-          "users.email",
-          "users.password",
-          "users.created_at",
-          "users.updated_at",
+          "users.email"
         ])
         .where("id", user.id)
         .first();
@@ -34,56 +35,54 @@ const login = async (req, res) => {
         expiresIn: "2h",
       });
 
-      user_data.token = token;
-
-      res.status(200).json({
-        message: "Login success!",
-        data: user_data
-      });
+      res.cookie('user_token', token, { maxAge: 10 * 3600 * 1000, httpOnly: true });
+      req.flash("created", "Login berhasil! Selamat datang");
+      return res.redirect("/home");
 
     } else {
-      res.status(400).json({
-        message: "Invalid Credentials!",
-      });
+      req.flash("error", "Invalid email or password!");
+      return res.redirect("/login");
     }
   } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      message: "Internal Server Error!",
-    });
+    console.error('error : ', error);
+    req.flash("error", "Internal Server Error!");
+    return res.redirect("/login");
   }
+};
+
+const viewRegister = (req, res) => {
+  const success = req.flash("success");
+  const error = req.flash("error");
+  res.render("auth/register", { success, error });
 };
 
 const register = async (req, res) => {
   try {
     let userCheck = await User.query().where("email", req.body.email).first();
     if (userCheck) {
-      return res.status(400).json({
-        status: 400,
-        message: "Email not available!",
-      });
+      req.flash("error", "Email already exist, please choose another!");
+      return res.redirect("/register");
     }
 
-    const user = await User.query().insert({
+    await User.query().insert({
       name: req.body.name,
       email: req.body.email,
       password: await bcrypt.hash(req.body.password, 10),
     });
 
-    res.status(200).json({
-      status: 200,
-      message: "OK",
-      data: user,
-    });
+    req.flash("success", "Register berhasil! Silahkan login");
+    return res.redirect("/login");
+
   } catch (error) {
-    console.error(error);
-    return res.status(500).json({
-      message: "Internal Server Error!",
-    });
+    console.error('error : ', error);
+    req.flash("error", "Internal Server Error!");
+    return res.redirect("/register");
   }
 };
 
 module.exports = {
+  viewLogin,
   login,
+  viewRegister,
   register,
 };

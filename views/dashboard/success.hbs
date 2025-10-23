@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - MASPOS</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Font Style -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Toast Script and Custom Script -->
+  <script src="/js/toast.js"></script>
+  <script src="/js/modal.js"></script>
+  <script src="/js/delete.js"></script>
+  <script src="/js/filtering.js"></script>
+  <script src="/js/cart-count.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+  {{!-- Alerts --}}
+  {{> alerts}}
+
+  {{!-- Header --}}
+  {{> header }}
+
+  {{!-- Modal Category --}}
+  {{> addCategory}}
+
+  {{!-- Modal Product --}}
+  {{> addProduct}}
+
+  {{!-- Spacer --}}
+  {{> spacer }}
+
+  <div
+    class="flex flex-col items-center justify-center text-center bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl shadow-lg p-6 mt-18 mx-auto w-11/12 md:w-2/3 lg:w-1/2">
+    <!-- Icon lingkaran sukses -->
+    <div class="flex items-center justify-center w-40 h-40 bg-green-100 rounded-full mb-4 animate-bounce">
+      <i class="fa-solid fa-circle-check text-green-600 text-8xl"></i>
+    </div>
+
+    <!-- Teks utama -->
+    <h2 class="text-2xl font-bold text-green-700 mb-2">Pembayaran Berhasil!</h2>
+
+    <!-- Pesan tambahan -->
+    <p class="text-gray-600 mb-4">
+      Terima kasih telah berbelanja 😊<br>
+      Pesanan kamu sedang kami proses.
+    </p>
+
+    <div class="w-32 h-[3px] bg-green-400 rounded mb-4"></div>
+
+    <a href="/home" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md transition-all">
+      Pergi Sekarang
+    </a>
+  </div>
+
+</body>
+
+<script>
+  setTimeout(() => {
+    window.location.href = "/home";
+  }, 2000);
+</script>
+
+</html>

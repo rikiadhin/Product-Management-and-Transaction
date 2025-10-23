@@ -1,0 +1,37 @@
+<!-- Modal Tambah Kategori -->
+<div id="customerModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative
+              transform transition-all">
+    <!-- Close Button -->
+    <button id="closeCustomerModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+
+    <h2 class="text-xl font-semibold text-blue-600 mb-4">Buat Transaksi Baru</h2>
+
+    <form action="/order" method="POST" class="flex flex-col gap-4">
+      <div class="flex flex-col">
+        <label for="customer_name" class="text-gray-700 font-medium mb-1">Kasir : {{ username }}</label>
+        <label for="customer_name" class="input-amount text-gray-700 font-medium mb-1">Total : {{ total_amount
+          }}</label>
+        <input type="hidden" name="user_id" id="user_id" value="{{ user_id }}">
+        <input class="input-amount" type="hidden" name="total" id="total" value="{{ total_amount }}">
+        <input type="hidden" name="product" id="product" value="{{ products_json }}">
+        <label for="customer_name" class="text-gray-700 font-medium mb-1">Nama Pembeli</label>
+        <input type="text" name="customer_name" id="customer_name" placeholder="Masukkan nama pembeli" required
+          class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <div class="flex w-full gap-2 mt-4">
+        <button type="button" id="cancelCustomerBtn"
+          class="px-4 py-2 rounded-lg text-blue-600 w-1/2 border border-blue-600 hover:bg-gray-300 transition btn-outline ">
+          Batal
+        </button>
+        <button type="submit"
+          class="px-4 py-2 w-1/2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i> Tambah
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

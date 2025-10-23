@@ -2,7 +2,6 @@ const { check, validationResult } = require("express-validator");
 
 const login = [
   check("email").not().isEmpty().withMessage("email can not be empty!"),
-
   check("password").not().isEmpty().withMessage("password can not be empty!"),
 
   (req, res, next) => {
@@ -16,19 +15,17 @@ const login = [
     });
 
     if (!errors.isEmpty())
-      return res.status(422).json({
+      return res.render("auth/login", {
         errors: error_data,
       });
-
-    next();
+    else
+      next();
   },
 ];
 
 const register = [
   check("name").not().isEmpty().withMessage("name can not be empty!"),
-
   check("email").not().isEmpty().withMessage("email can not be empty!"),
-
   check("password").not().isEmpty().withMessage("password can not be empty!"),
 
   (req, res, next) => {
@@ -42,11 +39,11 @@ const register = [
     });
 
     if (!errors.isEmpty())
-      return res.status(422).json({
+      return res.render("auth/register", {
         errors: error_data,
       });
-
-    next();
+    else
+      next();
   },
 ];
 
